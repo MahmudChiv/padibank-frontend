@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { login } from "@/lib/api";
+import Link from "next/link";
 
 export default function LoginPage() {
   const [phone, setPhone] = useState("");
@@ -33,11 +34,10 @@ export default function LoginPage() {
       }
 
       router.push("/dashboard");
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Login error:", err);
-      setError(
-        err.response?.data?.message || "Login failed. Check your details.",
-      );
+      const errorMessage = (err as { response?: { data?: { message?: string } } }).response?.data?.message || "Login failed. Check your details.";
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -72,7 +72,7 @@ export default function LoginPage() {
             <input
               type="password"
               placeholder="••••"
-              maxLength={4}
+              maxLength={8}
               value={pin}
               onChange={(e) => setPin(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleLogin()}
@@ -89,6 +89,13 @@ export default function LoginPage() {
           >
             {loading ? "Logging in..." : "Login"}
           </button>
+
+          <p className="text-center text-sm text-gray-400 mt-2">
+            Don&apos;t have an account?{" "}
+            <Link href="/register" className="text-green-400 hover:underline">
+              Register
+            </Link>
+          </p>
         </div>
 
         {/* Test credentials hint */}

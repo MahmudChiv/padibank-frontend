@@ -1,31 +1,41 @@
-import axios from 'axios';
+import axios from "axios";
 
 const api = axios.create({
-  baseURL: 'http://localhost:3000',
+  baseURL: "http://localhost:3000",
   withCredentials: true, // sends cookies automatically
 });
 
-// Auth
-export const login = (phone: string, pin: string) =>
-  api.post('/auth/login', { phone, pin });
+interface SignupPayload {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  pin: string;
+  password: string;
+}
 
-export const logout = () =>
-  api.post('/auth/logout');
+// Auth
+export const register = (formData: SignupPayload) =>
+  api.post("/auth/register", formData);
+
+export const verifyEmail = (otp: string) => api.post("/auth/email", { otp });
+export const login = (phone: string, pin: string) =>
+  api.post("/auth/login", { phone, pin });
+
+export const logout = () => api.post("/auth/logout");
 
 // Banking
-export const getBalance = () =>
-  api.get('/banking/balance');
+export const getBalance = () => api.get("/banking/balance");
 
 export const transfer = (receiverName: string, amount: number) =>
   api.post("/banking/transfer", { receiverName, amount });
 
-export const getHistory = () =>
-  api.get('/banking/history');
+export const getHistory = () => api.get("/banking/history");
 
 // Voice
 export const voiceChat = (formData: FormData) =>
-  api.post('/voice/chat', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
+  api.post("/voice/chat", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
   });
 
 export default api;

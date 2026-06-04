@@ -37,7 +37,7 @@ export default function LandingPage() {
           your voice. In English, Pidgin, or whatever feels natural.
         </p>
         <button
-          onClick={() => router.push("/login")}
+          onClick={() => router.push("/register")}
           className="bg-green-400 text-black font-bold px-8 py-4 rounded-full text-lg hover:bg-green-300 transition"
         >
           Get Started →
