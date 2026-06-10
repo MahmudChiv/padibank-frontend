@@ -18,7 +18,7 @@ interface SignupPayload {
 export const register = (formData: SignupPayload) =>
   api.post("/auth/register", formData);
 
-export const verifyEmail = (otp: string) => api.post("/auth/email", { otp });
+export const verifyEmail = (otp: string) => api.post("/auth/email", { code: otp });
 export const login = (phone: string, pin: string) =>
   api.post("/auth/login", { phone, pin });
 
